@@ -1,3 +1,9 @@
 import { Routes } from '@angular/router';
+import { CssBoxModelSize } from './component/css-box-model-size/css-box-model-size';
+import { Var } from './component/var/var';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+
+    {path:'box-model',component:CssBoxModelSize},
+    {path:'var',component:Var}
+];
