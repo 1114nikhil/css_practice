@@ -1,0 +1,103 @@
+@use "sass:map";
+@use "sass:color";
+@use './resets';
+@use './variables';
+
+
+// step 1
+// div{
+//     display: flex;
+//     justify-content: center;
+//     color: $text-color;
+//     background: $primary-color;
+//     // nesting
+//     p{
+//         font-weight: map-get($map: $font-weights, $key:regular );
+//     }
+// }
+
+// step 4
+@function weight($font-name){
+    @return map.get(variables.$font-weights,$font-name);
+}
+
+// @mixin flexCenter{
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+// }
+@mixin flexCenter($direction){
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: $direction;
+}
+// theme
+@mixin theme($light-theme:true){
+    @if $light-theme{
+        // deprecated
+        // background: lighten(variables.$primary-color,100%);
+        // color :darken(variables.$text-color,100%)
+
+        background: color.adjust(variables.$primary-color,$lightness: 100%);
+        // color: color.adjust(variables.$accent-color,$lightness: -100% );
+       
+    // to override
+        .main__paragraph1{
+      color: black;
+      font-weight: weight(bold);
+        &:hover{
+            color:yellow;
+        } 
+    }
+    .main__paragraph2{
+        @extend .main__paragraph1;
+         &:hover{
+            color:variables.$accent-color;
+        } 
+    }
+    }
+}
+
+// mobile screen
+@mixin mobile{
+    @media(max-width: variables.$mobile){
+        @content;
+    }
+} 
+.main{
+    // @include flexCenter;
+    @include flexCenter(row);
+    background: variables.$primary-color;
+    // nesting setp2
+    // .main__paragraph{
+            // color: $text-color;
+    //     font-weight: map-get($map: $font-weights, $key:regular );
+    // }
+
+    #{&}__paragraph1{
+        color: variables.$text-color;
+        // step 3
+        // font-weight: map.get($map: $font-weights, $key:regular );
+        // step 4
+        font-weight: weight(bold);
+        &:hover{
+            color:yellow;
+        } 
+    }
+    #{&}__paragraph2{
+        @extend .main__paragraph1;
+        &:hover{
+            color:variables.$accent-color;
+        } 
+    }
+     &.light{
+    @include theme(false);
+  }
+  @include mobile{
+    flex-direction: column;
+  }
+}
+// .light{
+//     @include theme($light-theme:true);
+// }

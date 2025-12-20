@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { CssBoxModelSize } from './component/css-box-model-size/css-box-model-size';
-import { Var } from './component/var/var';
+import { CssBoxModelSize } from './component/basics/css-box-model-size/css-box-model-size';
+import { Var } from './component/basics/var/var';
 
 export const routes: Routes = [
 
